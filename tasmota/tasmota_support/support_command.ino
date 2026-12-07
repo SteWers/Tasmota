@@ -3101,7 +3101,7 @@ void CmndVirtualRelay(void) {
         break;
       }
       // Do not remove active virtual relays
-      if (bitRead(TasmotaGlobal.power, index)) {
+      if (bitRead(TasmotaGlobal.power | TasmotaGlobal.blink_mask, index)) {
         break;
       }
       bitClear(TasmotaGlobal.rel_virtual, index);
