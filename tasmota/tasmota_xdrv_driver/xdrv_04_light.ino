@@ -1617,8 +1617,7 @@ void LightPreparePower(power_t channels = 0xFFFFFFFF) {    // 1 = only RGB, 2 = 
 #ifdef DEBUG_LIGHT
   AddLog(LOG_LEVEL_DEBUG, "LightPreparePower End power=%d Light.power=%d", TasmotaGlobal.power, Light.power);
 #endif
-//  Light.power = TasmotaGlobal.power >> (Light.device - 1);  // reset next state, works also with unlinked RGB/CT
-  Light.power = (TasmotaGlobal.power >> (Light.device - 1)) & LightPowerMask();
+  Light.power = (TasmotaGlobal.power >> (Light.device - 1)) & LightPowerMask();  // reset next state, works also with unlinked RGB/CT
   ResponseLightState(0);
 }
 
@@ -1747,14 +1746,6 @@ void LightSetPower(void)
 //  Light.power = XdrvMailbox.index;
   Light.old_power = Light.power;
   //Light.power = bitRead(XdrvMailbox.index, Light.device -1);
-/*
-  uint32_t mask = 1;  // default mask
-  if (Light.pwm_multi_channels) {
-    mask = (1 << Light.subtype) - 1;   // wider mask
-  } else if (!light_controller.isCTRGBLinked()) {
-    mask = 3;   // we got 2 devices, for RGB and White
-  }
-*/  
   uint32_t mask = LightPowerMask();
   uint32_t shift = Light.device - 1;
   // If PWM multi_channels
